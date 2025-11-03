@@ -1,93 +1,83 @@
-alli'm asking is , take this css, make the fonts nice, the buttons nicer, the colors more colourful and that'sit : body {
+body {
   margin: 0;
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background-color: skyblue;
-  background-image: -webkit-linear-gradient(200deg, skyblue 0%, steelblue 100%);
+  background: linear-gradient(200deg, skyblue 0%, steelblue 100%);
   background-attachment: fixed;
-  background-size: 100% 100%;
+  background-size: cover;
   overflow: hidden;
+  font-family: "Delius", sans-serif;
 }
 
 /* CLOUDS */
-body:after {
+body::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 0;
-  height: 0;
+  inset: 0;
   margin: auto;
-  border-radius: 100%;
-  background: transparent;
-  display: block;
-
+  border-radius: 50%;
   box-shadow: 0 0 150px 100px rgba(255, 255, 255, 0.6),
     200px 0 200px 150px rgba(255, 255, 255, 0.6),
     -250px 0 300px 150px rgba(255, 255, 255, 0.6),
     550px 0 300px 200px rgba(255, 255, 255, 0.6),
     -550px 0 300px 200px rgba(255, 255, 255, 0.6);
 }
+
+/* HEADINGS */
 h1 {
-  font-family: "Luckiest Guy";
-  color: rgb(0, 127, 0);
-  letter-spacing: 6px;
+  font-family: "Luckiest Guy", cursive;
+  color: #007f00;
   text-align: center;
-  font-size: 68px;
-  margin-bottom: 10px;
+  font-size: 70px;
+  letter-spacing: 6px;
+  text-shadow: 2px 2px #fff;
+  margin-bottom: 0;
 }
 
 h3 {
-  font-family: "Luckiest Guy";
-  color: rgb(0, 127, 0);
+  font-family: "Luckiest Guy", cursive;
+  color: #006a00;
   text-align: center;
-  font-size: 24px;
+  font-size: 26px;
   letter-spacing: 1px;
-  margin-top: 10px;
+  margin-top: 15px;
 }
 
+/* CONTAINER */
 #container {
-  position: relative;
-  background-color: rgba(255, 255, 255, 0.6);
-  width: 70%;
-  max-width: 680px;
-  min-height: 500px;
+  background-color: rgba(255, 255, 255, 0.8);
+  width: 80%;
+  max-width: 700px;
+  min-height: 520px;
   border: 2px solid rgba(0, 127, 0, 0.6);
-  box-shadow: 3px 3px rgba(0, 27, 0, 0.2);
-  border-radius: 20px;
-  padding: 0 40px 40px 40px;
-  margin: 10vh auto 0 auto;
-  overflow: hidden;
-}
-
-#container form,
-#container h1,
-#container h3 {
-  transition-duration: 0.2s;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 25px;
+  padding: 30px 50px 50px;
+  margin: 8vh auto 0;
+  text-align: center;
+  transition: all 0.3s ease;
 }
 
 #container.generated form,
 #container.generated h1,
 #container.generated h3 {
   opacity: 0;
+  transition-duration: 0.2s;
 }
 
+/* OUTPUT */
 #output {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 70%;
-  max-width: 680px;
+  width: 80%;
+  max-width: 700px;
   transition-duration: 1s;
-  font-family: "Delius";
+  font-family: "Delius", sans-serif;
   font-size: 22px;
-  color: rgb(0, 127, 0);
+  color: #004d00;
   transform: translate(-50%, -100%);
 }
 
@@ -95,33 +85,51 @@ h3 {
   transform: translate(-50%, -50%);
 }
 
+/* INPUTS */
 input {
   display: block;
-  width: 60%;
-  margin: 20px auto;
-  color: rgb(0, 127, 0);
+  width: 70%;
+  margin: 15px auto;
+  color: #004d00;
   text-align: center;
+  font-size: 18px;
+  border: 2px solid #66cc66;
+  border-radius: 8px;
+  padding: 10px;
+  transition: 0.2s;
 }
 
 input:focus {
-  outline: 1px solid rgb(0, 127, 0);
+  outline: none;
+  border-color: #009900;
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
 }
 
 input::placeholder {
   text-align: center;
+  color: #8dc28d;
 }
 
+/* BUTTON */
 button {
   display: block;
   color: white;
-  background-color: rgb(0, 127, 0);
-  margin: 40px auto 0 auto;
-  width: 100px;
-  height: 30px;
+  background: linear-gradient(135deg, #009900, #00cc00);
+  margin: 30px auto 0;
+  width: 150px;
+  height: 45px;
   font-size: 18px;
   border: none;
+  border-radius: 25px;
+  font-family: "Luckiest Guy", cursive;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 100, 0, 0.3);
+  transition: all 0.3s ease;
 }
 
 button:hover {
-  background-color: rgb(0, 180, 0);
+  background: linear-gradient(135deg, #00cc00, #00ff66);
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(0, 100, 0, 0.4);
 }
